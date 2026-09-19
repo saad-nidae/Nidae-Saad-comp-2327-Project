@@ -56,3 +56,6 @@ class Bankaccount :
             raise ValueError("Amount cannot exceed the account balance")
         self.update_balance(-amount)
 
+    def __str__(self):
+        return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f}, "
+

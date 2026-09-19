@@ -5,3 +5,4 @@ class AccountStatus(Enum):
     ACTIVE = 1
     SUSPENDED = 2
     CLOSED = 3
+    
