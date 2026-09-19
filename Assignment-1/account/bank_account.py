@@ -24,3 +24,23 @@ class Bankaccount :
         self.__balance = balance
         self.__owner = owner
         self.__status = status
+
+    @property
+    def account_id(self)-> int:
+        return self.__account_id
+
+    @ property
+    def balance(self)-> Decimal:
+        return self.__balance
+    
+    @property
+    def owner(self)-> Client:
+        return self.__owner
+
+    @property
+    def status(self)-> AccountStatus
+        return self.__status
+
+
+
+
