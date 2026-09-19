@@ -38,9 +38,21 @@ class Bankaccount :
         return self.__owner
 
     @property
-    def status(self)-> AccountStatus
+    def status(self)-> AccountStatus:
         return self.__status
 
+    def update_balance(slef, amount:Decimal)-> None:
+        self.__balance += amount
 
+    def deposit(self, amount:Decimal)-> None
+        if amount < 0:
+            raise ValueError ("amount must be a value equal or greater than zero")
+        self.update_balance(amount)
 
+    def withdraw(self,amount)->None:
+        if amount < 0:
+            raise ValueError ("amount must be a value equal or greater than zero")
+        if amount > self.__balance:
+            raise ValueError("Amount cannot exceed the account balance")
+        self.update_balance(-amount)
 
