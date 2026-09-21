@@ -5,7 +5,8 @@ This project will be developed over the course of several assignments.  Each ass
 
 ## Author
 
-[Your name]
-=======
+Saad Nidae
+0420161
+==========
 # Nidae-Saad-comp-2327-Project
 >>>>>>> ca9306f70c61912f767d7266cd956d1e499fcd46
