@@ -1,4 +1,14 @@
-# BankAccount class for managing bank account information
+"""
+This module defines the BankAccount class
+The BankAccount class has the following attributes:
+    account_id: The unique identity of the account.
+    balance: The balance of the account.
+    owner: The owner of the account.
+    status: The status of the account.
+The BankAccount class has the following methods:
+    deposit: Deposits money into the account.
+    withdraw: Withdraws money from the account.
+"""
 # import the Decimal class from the decimal module, AccountStatus class from the account_status module, and Client class from the client module
 from decimal import Decimal
 from account.account_status import AccountStatus

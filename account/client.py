@@ -1,4 +1,14 @@
-# Client class for managing client information
+"""
+This module defines the Client class.
+The class includes methods for validating the email address and providing a string representation of the client.
+Client class attributes:
+    client_id: The unique identity of the client.
+    name: The name of the client.
+    email: The email address of the client.
+The Client class has the following methods:
+    email_validation: Validates the email address and raises a ValueError if it is not valid
+    __str__: Returns a string representation of the Client object.
+"""
 # import the validate_email function and EmailNotValidError exception from the email_validator library
 from email_validator import validate_email, EmailNotValidError
 
