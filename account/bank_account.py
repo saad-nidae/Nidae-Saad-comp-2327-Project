@@ -2,7 +2,7 @@ from decimal import Decimal
 from account.account_status import AccountStatus
 from account.client import Client 
 
-class Bankaccount :
+class BankAccount :
 
     def __init__(self, account_id: int, balance: Decimal, owner: Client,
                  status: AccountStatus)-> None:
@@ -23,7 +23,7 @@ class Bankaccount :
         self.__account_id = account_id
         self.__balance = balance
         self.__owner = owner
-        self.__status = status
+        self.status = status
 
     @property
     def account_id(self)-> int:
@@ -41,20 +41,20 @@ class Bankaccount :
     def status(self)-> AccountStatus:
         return self.__status
 
-    def update_balance(slef, amount:Decimal)-> None:
+    def __update_balance(self, amount:Decimal)-> None:
         self.__balance += amount
 
-    def deposit(self, amount:Decimal)-> None
+    def deposit(self, amount:Decimal)-> None:
         if amount < 0:
             raise ValueError ("amount must be a value equal or greater than zero")
-        self.update_balance(amount)
+        self.__update_balance(amount)
 
     def withdraw(self,amount)->None:
         if amount < 0:
             raise ValueError ("amount must be a value equal or greater than zero")
         if amount > self.__balance:
             raise ValueError("Amount cannot exceed the account balance")
-        self.update_balance(-amount)
+        self.__update_balance(-amount)
 
     def __str__(self):
         return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f}, "

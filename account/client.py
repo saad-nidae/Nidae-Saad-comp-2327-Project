@@ -1,1 +1,44 @@
+import email
+
 from email_validator import validate_email, EmailNotValidError
+
+class Client:
+    
+    def __init__(self, client_id: int, name: str, email_adress: str) -> None:
+        """ Initialize a new Client
+
+        Args:
+            client_id: The unique identity of the client.
+            name: The name of the client.
+            email: The email of the client.
+
+        Raises:
+            ValueError: if the email is not valid.
+        """
+        if client_id <= 0:
+            raise ValueError("client id must be a value greater than zero")
+        name = name.strip()
+        if not name:
+            raise ValueError("name cannot be emptystring")
+        self.__client_id = client_id
+        self.__name = name
+        self.__email = self.__validate_email(email_adress)
+
+    @property
+    def client_id(self) -> int:
+        return self.__client_id
+
+    @property
+    def name(self) -> str:
+        return self.__name
+
+    @property
+    def email(self) -> str:
+        return self.__email
+
+    def validate_email(self, email: str) -> str:
+        try:
+            valid = validate_email(email)
+            return valid.email
+        except EmailNotValidError as e:
+            raise ValueError(f"Invalid email address: {e}")
