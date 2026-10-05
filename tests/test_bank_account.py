@@ -1,8 +1,7 @@
 import unittest
 from decimal import Decimal
-
 from test_account_status import AccountStatus
-from account.bank_account import Bankaccount
+from account.bank_account import BankAccount
 from account.client import Client
 
 class test_bank_account(unittest.TestCase):
@@ -13,12 +12,11 @@ class test_bank_account(unittest.TestCase):
         self.__status = AccountStatus.ACTIVE
 
     def test_init_new_instance(self):
-        self.setUp
+        self.setUp()
         self.assertIsInstance(self.__account_id,int)
         self.assertIsInstance(self.__balance,Decimal)
         self.assertIsInstance(self.__owner,Client)
         self.assertIsInstance(self.__status,AccountStatus)
-
 
 if __name__ == "__main__":
     unittest.main()

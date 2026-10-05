@@ -1,13 +1,15 @@
+# BankAccount class for managing bank account information
+# import the Decimal class from the decimal module, AccountStatus class from the account_status module, and Client class from the client module
 from decimal import Decimal
 from account.account_status import AccountStatus
 from account.client import Client 
 
+# Define the BankAccount class
 class BankAccount :
 
     def __init__(self, account_id: int, balance: Decimal, owner: Client,
                  status: AccountStatus)-> None:
         """ Initialaize a new BankAccount
-
         Args:
             account-id: The unique identity of the account.
             balance: the balance of the account.
@@ -17,14 +19,16 @@ class BankAccount :
             Raises:
             ValueError: if account id is less than or equal to zero.
         """
-        if account_id <= 0:
+        if account_id <= 0: # Check if the account id is valid
             raise ValueError("account id must be a Value greater than zero")
-
+        
+        # define the private attributes for account_id, balance, owner, and status
         self.__account_id = account_id
         self.__balance = balance
         self.__owner = owner
         self.status = status
 
+    # Define properties for account_id, balance, owner, and status
     @property
     def account_id(self)-> int:
         return self.__account_id
@@ -40,22 +44,25 @@ class BankAccount :
     @property
     def status(self)-> AccountStatus:
         return self.__status
-
+    
+    # define a nethod to update the balance of an account
     def __update_balance(self, amount:Decimal)-> None:
         self.__balance += amount
 
+    # define methods to deposit and withdraw money from the account
     def deposit(self, amount:Decimal)-> None:
         if amount < 0:
             raise ValueError ("amount must be a value equal or greater than zero")
         self.__update_balance(amount)
 
-    def withdraw(self,amount)->None:
+    def withdraw(self,amount:Decimal)->None:
         if amount < 0:
             raise ValueError ("amount must be a value equal or greater than zero")
         if amount > self.__balance:
             raise ValueError("Amount cannot exceed the account balance")
         self.__update_balance(-amount)
 
+    # Override the __str__ method to provide a string representation of the BankAccount object
     def __str__(self):
-        return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f}, "
+        return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f},"
 
