@@ -7,12 +7,12 @@ This class includes additional attributes and methods:
 """
 #import necessary modules
 from decimal import Decimal
-from transaction import transaction_status
-from transaction.transaction import Transaction
+from transaction.transaction_status import TransactionStatus
+from transaction.transactions import Transaction
 from account.bank_account import BankAccount
 
 
-class BankCardTransaction(Transaction):
+class BankTransferTransaction(Transaction):
     """
     Represents a bank card transaction between two bank accounts.
     Inherits from the Transaction class.
@@ -25,7 +25,7 @@ class BankCardTransaction(Transaction):
         If the authorization code is missing.
     """
     def __init__(self, transaction_id: str, amount: Decimal, source_account: BankAccount, target_account: BankAccount):
-        super().__init__(transaction_id, amount, source_account)
+        super().__init__(transaction_id, amount, TransactionStatus.PENDING,source_account)
         self.__target_account = target_account
 
     @property

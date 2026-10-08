@@ -36,7 +36,7 @@ class BankAccount :
         self.__account_id = account_id
         self.__balance = balance
         self.__owner = owner
-        self.status = status
+        self.__status = status
 
     # Define properties for account_id, balance, owner, and status
     @property

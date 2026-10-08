@@ -76,6 +76,6 @@ class Transaction(ABC):
     #overriding the __str__ method to provide a string representation of the Transaction object
     def __str__(self):
         return f"ID: {self.transaction_id}\n\
-        STATUS: {self.status.name}\n\
-        AMOUNT: ${self.amount:,.2f}\n\
-        SOURCE ACCT: {self.account.account_id}"
+    STATUS: {self.status.name}\n\
+    AMOUNT: ${self.amount:,.2f}\n\
+    SOURCE ACCT: {self.account.account_id}"

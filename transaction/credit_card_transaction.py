@@ -8,7 +8,7 @@ this class has specific attributes and methods:
 
 from decimal import Decimal
 from transaction import transaction_status
-from transaction.transaction import Transaction
+from transaction.transactions import Transaction
 from account.bank_account import BankAccount
 
 class CreditCardTransaction(Transaction):
