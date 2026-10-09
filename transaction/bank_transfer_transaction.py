@@ -10,6 +10,7 @@ from decimal import Decimal
 from transaction.transaction_status import TransactionStatus
 from transaction.transactions import Transaction
 from account.bank_account import BankAccount
+from account.account_status import AccountStatus
 
 
 class BankTransferTransaction(Transaction):
@@ -41,24 +42,22 @@ class BankTransferTransaction(Transaction):
         
 
     def process(self):
-        if self.account.status != "Active" or self.__target_account.status != "Active":
-            self.status = transaction_status.TransactionStatus.FAILED
-            raise ValueError("Source or target account is not active for bank transfer transaction.")
+        if self.__target_account.status != AccountStatus.ACTIVE:
+            self.status = TransactionStatus.FAILED
+            raise ValueError("target account is not active for bank transfer transaction.")
 
-        if (self.account.balance + self.fees) >= self.amount:
-            self.status = transaction_status.TransactionStatus.FAILED
+        if self.account.status != AccountStatus.ACTIVE:
+                    self.status = TransactionStatus.FAILED
+                    raise ValueError("Source account is not active for bank transfer transaction.")
+
+        if self.account.balance < (self.amount   + self.fees):
+            self.status = TransactionStatus.FAILED
             raise ValueError("Insufficient funds for bank transfer transaction.")
-
-        if not self.__authorization_code:
-            self.status = transaction_status.TransactionStatus.FAILED
-            raise ValueError("Authorization code is required for bank transfer transaction.")
         
-        if self.status == transaction_status.TransactionStatus.PENDING:
+        if self.status == TransactionStatus.PENDING:
             self.account.withdraw(self.amount + self.fees)
-            self.status = transaction_status.TransactionStatus.PROCESSED
+            self.target_account.deposit(self.amount)
+            self.status = TransactionStatus.PROCESSED
 
     def __str__(self):
-        return f"ID: {self.transaction_id}\n\
-        STATUS: {self.status.name}\n\
-        AMOUNT: ${self.amount:,.2f}\n\
-        SOURCE ACCT: {self.account.account_id} --> TARGET ACCT: {self.__target_account.account_id}"
+        return f'ID: {self.transaction_id}\nSTATUS: {self.status.name}\nAMOUNT: ${self.amount:,.2f}\nSOURCE ACCT: {self.account.account_id} --> TARGET ACCT: {self.__target_account.account_id}'
