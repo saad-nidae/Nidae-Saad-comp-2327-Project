@@ -72,10 +72,8 @@ class Test_bank_Transfer_transaction(unittest.TestCase):
 
     def test_bank_transfert_transaction__str__repesentation(self):
         expected_string = f'ID: {self.test_transaction.transaction_id}\nSTATUS: {self.test_transaction.status.name}\nAMOUNT: ${self.test_transaction.amount:,.2f}\nSOURCE ACCT: {self.test_transaction.account.account_id} --> TARGET ACCT: {self.test_transaction.target_account.account_id}'
-        # print("this is the expected string \n" + expected_string)
-        # print("\nthis is the actual string \n" + str(self.test_transaction))
         self.assertEqual(str(self.test_transaction), expected_string)
-        print("\n__str__ representation as expected: \n" + str(self.test_transaction))
+        print("\n__str__ representation as: \n" + str(self.test_transaction))
 
     def tearDown(self):
         return super().tearDown()
