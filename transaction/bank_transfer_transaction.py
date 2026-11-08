@@ -11,6 +11,7 @@ from transaction.transaction_status import TransactionStatus
 from transaction.transactions import Transaction
 from account.bank_account import BankAccount
 from account.account_status import AccountStatus
+from fee.base_percentage_fee_strategy import BasePercentageFeeStrategy
 
 
 class BankTransferTransaction(Transaction):
@@ -28,17 +29,19 @@ class BankTransferTransaction(Transaction):
     def __init__(self, transaction_id: str, amount: Decimal, source_account: BankAccount, target_account: BankAccount):
         super().__init__(transaction_id, amount, TransactionStatus.PENDING,source_account)
         self.__target_account = target_account
+        fee_strategy = BasePercentageFeeStrategy(Decimal('1.00'), Decimal('0.07'))
+        super().set_fee_strategy(fee_strategy)
 
     @property
     def target_account(self):
         return self.__target_account
 
-    @property
-    def fees(self)-> Decimal:
-        if (self.amount * Decimal('0.07')) <= Decimal('1.00'):
-            return Decimal('1.00')
-        else:
-            return self.amount * Decimal('0.07')
+    # @property
+    # def fees(self)-> Decimal:
+    #     if (self.amount * Decimal('0.07')) <= Decimal('1.00'):
+    #         return Decimal('1.00')
+    #     else:
+    #         return self.amount * Decimal('0.07')
         
 
     def process(self):
@@ -50,12 +53,12 @@ class BankTransferTransaction(Transaction):
                     self.status = TransactionStatus.FAILED
                     raise ValueError("Source account is not active for bank transfer transaction.")
 
-        if self.account.balance < (self.amount   + self.fees):
+        if self.account.balance < (self.amount   + super().fees):
             self.status = TransactionStatus.FAILED
             raise ValueError("Insufficient funds for bank transfer transaction.")
         
         if self.status == TransactionStatus.PENDING:
-            self.account.withdraw(self.amount + self.fees)
+            self.account.withdraw(self.amount + super().fees)
             self.target_account.deposit(self.amount)
             self.status = TransactionStatus.PROCESSED
 
