@@ -113,6 +113,7 @@ class Test_bank_Transfer_transaction(unittest.TestCase):
         print("\n__str__ representation as: \n" + str(self.test_transaction))
 
     def tearDown(self):
+        """Tear down the test environment after each test case."""
         return super().tearDown()
     
 #Run the test if this script in executed directly

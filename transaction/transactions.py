@@ -48,43 +48,53 @@ class Transaction(ABC):
     # Define properties for transaction_id, amount, status, and account
     @property
     def transaction_id(self):
+        """Returns the status of the transaction."""
         return self.__transaction_id
 
     @property
     def amount(self):
+        """Returns the amount of the transaction."""
         return self.__amount
 
     @property
     def status(self):
+        """Returns the status of the transaction."""
         return self.__status
 
     @property
     def account(self):
+        """Returns the account associated with the transaction."""
         return self.__account
 
     @property
     def on_processed(self) -> Event:
+        """Returns the event that is triggered when the transaction is processed."""
         return self.__processed_event
 
     # Define a setter for the status property
     @status.setter
     def status(self, new_status: TransactionStatus):
+        """Sets the status of the transaction."""
         self.__status = new_status
 
     def set_fee_strategy(self, fee_strategy : feeStrategy =None)-> None: # Set the fee strategy for the transaction
+        """Sets the fee strategy for the transaction."""
         self.__fee_strategy = fee_strategy
 
     @property 
     def fees(self)-> Decimal:
+        """Calculates and returns the fees for the transaction based on the fee strategy."""
         return self.__fee_strategy.get_fee(self.amount) if self.__fee_strategy else Decimal('0.00')
 
 
     @abstractmethod
     def process ()-> None:
+        """Processes the transaction. Must be implemented by subclasses."""
         pass
 
     #overriding the __str__ method to provide a string representation of the Transaction object
     def __str__(self):
+        """Returns a string representation of the transaction."""
         return f"ID: {self.transaction_id}\n\
         STATUS: {self.status.name}\n\
         AMOUNT: ${self.amount:,.2f}\n\

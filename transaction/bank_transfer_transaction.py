@@ -66,4 +66,5 @@ class BankTransferTransaction(Transaction):
             self.on_processed.notify(self) # Notify all registered listeners that the transaction has been processed
 
     def __str__(self):
-        return f'ID: {self.transaction_id}\nSTATUS: {self.status.name}\nAMOUNT: ${self.amount:,.2f}\nSOURCE ACCT: {self.account.account_id} --> TARGET ACCT: {self.__target_account.account_id}'
+        """Returns a string representation of the bank transfer transaction."""
+        return f'{super().__str__()} --> TARGET ACCT: {self.__target_account.account_id}'

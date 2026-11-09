@@ -1,5 +1,6 @@
 """
 Defines the abstract base class for event listeners.
+An event listener is an object that waits for and responds to events raised by other objects.
 """
 from abc import ABC, abstractmethod
 

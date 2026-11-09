@@ -25,6 +25,7 @@ from transaction.transaction_status import TransactionStatus
 
 
 class test_credit_card_transaction(unittest.TestCase):
+    """Unit tests for the CreditCardTransaction class."""
     #In perpose to avoid redendancy, SetUp method will help providing ready-to-use variables and objects for tests.
     def setUp(self):
         #Setup code for bank transfer transaction tests
@@ -104,6 +105,7 @@ class test_credit_card_transaction(unittest.TestCase):
         print("\n__str__ representation as: \n" + str(self.test_transaction))
 
     def tearDown(self):
+        """Tear down the test environment after each test case."""
         #Helps setUp() to reset it self after every test run.
         return super().tearDown()
     

@@ -41,31 +41,38 @@ class BankAccount :
     # Define properties for account_id, balance, owner, and status
     @property
     def account_id(self)-> int:
+        """Get the account ID."""
         return self.__account_id
 
     @ property
     def balance(self)-> Decimal:
+        """Get the account balance."""
         return self.__balance
     
     @property
     def owner(self)-> Client:
+        """Get the account owner."""
         return self.__owner
 
     @property
     def status(self)-> AccountStatus:
+        """Get the account status."""
         return self.__status
     
     # define a nethod to update the balance of an account
     def __update_balance(self, amount:Decimal)-> None:
+        """Update the account balance by the specified amount."""
         self.__balance += amount
 
     # define methods to deposit and withdraw money from the account
     def deposit(self, amount:Decimal)-> None:
+        """Deposit the specified amount into the account."""
         if amount < 0:
             raise ValueError ("amount must be a value equal or greater than zero")
         self.__update_balance(amount)
 
     def withdraw(self,amount:Decimal)->None:
+        """Withdraw the specified amount from the account."""
         if amount < 0:
             raise ValueError ("amount must be a value equal or greater than zero")
         if amount > self.__balance:
@@ -74,5 +81,6 @@ class BankAccount :
 
     # Override the __str__ method to provide a string representation of the BankAccount object
     def __str__(self):
+        """Return a string representation of the BankAccount object."""
         return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f},"
 

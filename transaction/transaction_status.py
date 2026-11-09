@@ -9,6 +9,7 @@ The TransactionStatus enumeration has three possible values:
 from enum import Enum
 
 class TransactionStatus(Enum):
+    """Enumeration representing the possible statuses of a transaction."""
     # Define the possible statuses of a transaction
     PENDING = 1 
     PROCESSED = 2

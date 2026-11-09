@@ -9,6 +9,7 @@ The AccountStatus enumeration has four possible values:
 from enum import Enum
 # Define the AccountStatus enumeration
 class AccountStatus(Enum):
+    """Enumeration representing the status of a bank account."""
     INACTIVE = 0
     ACTIVE = 1
     SUSPENDED = 2

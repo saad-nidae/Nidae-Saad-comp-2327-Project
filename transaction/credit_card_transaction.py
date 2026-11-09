@@ -62,4 +62,5 @@ class CreditCardTransaction(Transaction):
             self.on_processed.notify(self) # notify all registered listeners that the transaction has been processed
 
     def __str__(self):
+        """Returns a string representation of the credit card transaction, including the authorization code."""
         return f"{super().__str__()}\nAUTH CODE: {self.__authorization_code}"
