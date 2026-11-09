@@ -17,6 +17,7 @@ from abc import ABC, abstractmethod
 from transaction.transaction_status import TransactionStatus
 from account.bank_account import BankAccount
 from fee.fee_strategy import feeStrategy
+from events.event import Event
 
 
 # Parent class for all transaction types
@@ -42,6 +43,7 @@ class Transaction(ABC):
         self.__amount = amount
         self.__status = status
         self.__account = account
+        self.__processed_event = Event()
 
     # Define properties for transaction_id, amount, status, and account
     @property
@@ -59,6 +61,10 @@ class Transaction(ABC):
     @property
     def account(self):
         return self.__account
+
+    @property
+    def on_processed(self) -> Event:
+        return self.__processed_event
 
     # Define a setter for the status property
     @status.setter
