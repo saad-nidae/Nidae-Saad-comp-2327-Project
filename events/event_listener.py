@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-class EventListner(ABC):
+class EventListener(ABC):
     """Common interface for all event listeners."""
 
     @abstractmethod
