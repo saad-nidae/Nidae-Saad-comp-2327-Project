@@ -1,3 +1,6 @@
+"""
+Defines the abstract base class for fee strategies.
+"""
 from abc import ABC, abstractmethod
 from decimal import Decimal
 
@@ -9,4 +12,5 @@ class feeStrategy(ABC):
     """
     @abstractmethod
     def get_fee(self, transaction_amount: Decimal)-> Decimal:
+        """Calculates and returns the fee based on the transaction amount."""
         pass

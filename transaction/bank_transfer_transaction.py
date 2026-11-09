@@ -34,6 +34,7 @@ class BankTransferTransaction(Transaction):
 
     @property
     def target_account(self):
+        """Returns the target bank account for the transaction."""
         return self.__target_account
 
     # @property
@@ -45,22 +46,24 @@ class BankTransferTransaction(Transaction):
         
 
     def process(self):
-        if self.__target_account.status != AccountStatus.ACTIVE:
+        """Processes the bank transfer transaction, performing necessary checks and updating account balances."""
+        if self.__target_account.status != AccountStatus.ACTIVE: # Check if the target account is active
             self.status = TransactionStatus.FAILED
             raise ValueError("target account is not active for bank transfer transaction.")
 
-        if self.account.status != AccountStatus.ACTIVE:
+        if self.account.status != AccountStatus.ACTIVE: # Check if the source account is active
                     self.status = TransactionStatus.FAILED
                     raise ValueError("Source account is not active for bank transfer transaction.")
 
-        if self.account.balance < (self.amount   + super().fees):
+        if self.account.balance < (self.amount   + super().fees): # Check if the source account has sufficient funds including fees
             self.status = TransactionStatus.FAILED
             raise ValueError("Insufficient funds for bank transfer transaction.")
         
-        if self.status == TransactionStatus.PENDING:
+        if self.status == TransactionStatus.PENDING: # Proceed with processing if the transaction is still pending
             self.account.withdraw(self.amount + super().fees)
             self.target_account.deposit(self.amount)
-            self.status = TransactionStatus.PROCESSED
+            self.status = TransactionStatus.PROCESSED # Mark the transaction as successfully processed
+            self.on_processed.notify(self) # Notify all registered listeners that the transaction has been processed
 
     def __str__(self):
         return f'ID: {self.transaction_id}\nSTATUS: {self.status.name}\nAMOUNT: ${self.amount:,.2f}\nSOURCE ACCT: {self.account.account_id} --> TARGET ACCT: {self.__target_account.account_id}'
