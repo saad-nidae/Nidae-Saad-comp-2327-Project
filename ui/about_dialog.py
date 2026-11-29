@@ -17,7 +17,6 @@ from PySide6.QtWidgets import (QDialog,
                                QLabel,
                                QVBoxLayout)
 
-
 class AboutDialog(QDialog):
     """Represents a dialog that displays information about the application."""
 
@@ -80,3 +79,4 @@ class AboutDialog(QDialog):
         label = QLabel(text)
         label.setStyleSheet("font-weight: bold;")
         return label
+    
