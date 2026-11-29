@@ -1,13 +1,42 @@
-# Intermediate Software Development Automated Teller Project
+# Automated Bank Transactions Project
 
-This project will be developed over the course of several assignments.  Each assignment will build on the work done in the previous assignment(s). Ultimately, an entire system will be created to manage bank transactions for clients who have one or more bank accounts.
+A bank client services app built with Python and PySide6 for COMP-2327. A teller can look up a client, view their accounts, and process deposits and withdrawals.
 
-# Author
-### Saad Nidae / 0420161
+**Author:** Saad Nidae / 0420161
 
-## Project Main Component
- 
-- **Accounts and clients:** store balances, account status and client details.
-- **Transactions:** process credit card payments and bank transfers.
-- **Fees (Strategy pattern):** a transaction can use different fee rules, such as a percentage, or a base fee versus a percentage (whichever is higher).
-- **Events (Observer pattern):** when a transaction is processed, it raises an event. Listeners can react to it. The `LoggingListener` prints the transaction details.
+## Features
+
+- Search for a client by client number
+- View the client's name, email and accounts (balance and status)
+- Double-click an active account to deposit or withdraw
+- Menu: clear the screen, view the About dialog, exit
+
+## Requirements
+
+- `PySide6`
+- `email-validator`
+
+```
+pip install PySide6 email-validator
+```
+
+## Run
+
+```
+python3 main.py
+```
+
+Sample client numbers to try: `1001`, `1002`, `1003`, `1004`.
+
+## Project Structure
+
+| Folder | Purpose |
+|---|---|
+| `account/` | Client, bank account and account status classes |
+| `transaction/` | Credit card and bank transfer transactions |
+| `fee/` | Fee rules (Strategy pattern) |
+| `events/` | Transaction events and listeners (Observer pattern) |
+| `ui/` | Windows and dialogs for the GUI |
+| `tests/` | Unit tests |
+
+`main.py` starts the application.
