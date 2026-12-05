@@ -15,8 +15,11 @@ from enum import Enum
 
 class AccountStatus(Enum):
     """Represents the status of a bank account."""
-
+    #: The account is open but is not in use.
     INACTIVE = 0
+    #: The account is currently active and in use.
     ACTIVE = 1
+    #: The account has been temporarily suspended.
     SUSPENDED = 2
+    #: The account has been permanently closed.
     CLOSED = 3
