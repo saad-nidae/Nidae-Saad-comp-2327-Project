@@ -22,7 +22,7 @@ from decimal import Decimal
 
 from account.bank_account import BankAccount
 from events.event import Event
-from fee.fee_strategy import feeStrategy
+from fee.fee_strategy import FeeStrategy
 from transaction.transaction_status import TransactionStatus
 
 
@@ -110,7 +110,7 @@ class Transaction(ABC):
 
         return Decimal("0.00")
 
-    def set_fee_strategy(self, fee_strategy: feeStrategy = None) -> None:
+    def set_fee_strategy(self, fee_strategy: FeeStrategy = None) -> None:
         """Sets the strategy used to calculate the fees of the transaction.
 
         Args:

@@ -1,7 +1,7 @@
 """
-This module defines the feeStrategy abstract class.
+This module defines the FeeStrategy abstract class.
 A fee strategy calculates the fee charged for a transaction (Strategy design pattern).
-The feeStrategy class has the following methods:
+The FeeStrategy class has the following methods:
     get_fee: Calculates the fee of a transaction. Must be implemented by subclasses.
 """
 
@@ -12,7 +12,7 @@ from abc import ABC, abstractmethod
 from decimal import Decimal
 
 
-class feeStrategy(ABC):
+class FeeStrategy(ABC):
     """Represents the common interface of all fee strategies."""
 
     @abstractmethod

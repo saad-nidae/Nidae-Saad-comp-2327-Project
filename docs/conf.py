@@ -1,3 +1,8 @@
+"""Configuration file for the Sphinx documentation of the BankAccount Manager."""
+
+__author__ = "Saad Nidae"
+__version__ = "1.0.0"
+
 # Configuration file for the Sphinx documentation builder.
 #
 # For the full list of built-in configuration values, see the documentation:

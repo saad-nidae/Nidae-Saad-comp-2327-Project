@@ -13,10 +13,10 @@ __version__ = "1.0.0"
 
 from decimal import Decimal
 
-from fee.fee_strategy import feeStrategy
+from fee.fee_strategy import FeeStrategy
 
 
-class PercentageFeeStrategy(feeStrategy):
+class PercentageFeeStrategy(FeeStrategy):
     """Represents a fee calculated as a percentage of the transaction amount."""
 
     def __init__(self, percentage: Decimal) -> None:

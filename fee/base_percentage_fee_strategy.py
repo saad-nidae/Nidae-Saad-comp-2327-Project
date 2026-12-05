@@ -14,10 +14,10 @@ __version__ = "1.0.0"
 
 from decimal import Decimal
 
-from fee.fee_strategy import feeStrategy
+from fee.fee_strategy import FeeStrategy
 
 
-class BasePercentageFeeStrategy(feeStrategy):
+class BasePercentageFeeStrategy(FeeStrategy):
     """Represents a fee that is never lower than a base fee."""
 
     def __init__(self, base_fee: Decimal, percentage: Decimal) -> None:
