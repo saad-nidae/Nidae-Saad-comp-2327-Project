@@ -1,0 +1,1025 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankAccount Manager API Documentation &mdash; BankAccount Manager 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            BankAccount Manager
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">BankAccount Manager API Documentation</a><ul>
+<li><a class="reference internal" href="#account">account</a><ul>
+<li><a class="reference internal" href="#accountstatus">AccountStatus</a><ul>
+<li><a class="reference internal" href="#account.account_status.AccountStatus"><code class="docutils literal notranslate"><span class="pre">AccountStatus</span></code></a><ul>
+<li><a class="reference internal" href="#account.account_status.AccountStatus.INACTIVE"><code class="docutils literal notranslate"><span class="pre">AccountStatus.INACTIVE</span></code></a></li>
+<li><a class="reference internal" href="#account.account_status.AccountStatus.ACTIVE"><code class="docutils literal notranslate"><span class="pre">AccountStatus.ACTIVE</span></code></a></li>
+<li><a class="reference internal" href="#account.account_status.AccountStatus.SUSPENDED"><code class="docutils literal notranslate"><span class="pre">AccountStatus.SUSPENDED</span></code></a></li>
+<li><a class="reference internal" href="#account.account_status.AccountStatus.CLOSED"><code class="docutils literal notranslate"><span class="pre">AccountStatus.CLOSED</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bankaccount">BankAccount</a><ul>
+<li><a class="reference internal" href="#account.bank_account.BankAccount"><code class="docutils literal notranslate"><span class="pre">BankAccount</span></code></a><ul>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.__init__"><code class="docutils literal notranslate"><span class="pre">BankAccount.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.account_id"><code class="docutils literal notranslate"><span class="pre">BankAccount.account_id</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.balance"><code class="docutils literal notranslate"><span class="pre">BankAccount.balance</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.owner"><code class="docutils literal notranslate"><span class="pre">BankAccount.owner</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.status"><code class="docutils literal notranslate"><span class="pre">BankAccount.status</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.deposit"><code class="docutils literal notranslate"><span class="pre">BankAccount.deposit()</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.withdraw"><code class="docutils literal notranslate"><span class="pre">BankAccount.withdraw()</span></code></a></li>
+<li><a class="reference internal" href="#account.bank_account.BankAccount.__str__"><code class="docutils literal notranslate"><span class="pre">BankAccount.__str__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#client">Client</a><ul>
+<li><a class="reference internal" href="#account.client.Client"><code class="docutils literal notranslate"><span class="pre">Client</span></code></a><ul>
+<li><a class="reference internal" href="#account.client.Client.__init__"><code class="docutils literal notranslate"><span class="pre">Client.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#account.client.Client.client_id"><code class="docutils literal notranslate"><span class="pre">Client.client_id</span></code></a></li>
+<li><a class="reference internal" href="#account.client.Client.name"><code class="docutils literal notranslate"><span class="pre">Client.name</span></code></a></li>
+<li><a class="reference internal" href="#account.client.Client.email"><code class="docutils literal notranslate"><span class="pre">Client.email</span></code></a></li>
+<li><a class="reference internal" href="#account.client.Client.email_validation"><code class="docutils literal notranslate"><span class="pre">Client.email_validation()</span></code></a></li>
+<li><a class="reference internal" href="#account.client.Client.__str__"><code class="docutils literal notranslate"><span class="pre">Client.__str__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#events">events</a><ul>
+<li><a class="reference internal" href="#event">Event</a><ul>
+<li><a class="reference internal" href="#events.event.Event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a><ul>
+<li><a class="reference internal" href="#events.event.Event.__init__"><code class="docutils literal notranslate"><span class="pre">Event.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#events.event.Event.add_listener"><code class="docutils literal notranslate"><span class="pre">Event.add_listener()</span></code></a></li>
+<li><a class="reference internal" href="#events.event.Event.remove_listener"><code class="docutils literal notranslate"><span class="pre">Event.remove_listener()</span></code></a></li>
+<li><a class="reference internal" href="#events.event.Event.notify"><code class="docutils literal notranslate"><span class="pre">Event.notify()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#eventlistener">EventListener</a><ul>
+<li><a class="reference internal" href="#events.event_listener.EventListener"><code class="docutils literal notranslate"><span class="pre">EventListener</span></code></a><ul>
+<li><a class="reference internal" href="#events.event_listener.EventListener.update"><code class="docutils literal notranslate"><span class="pre">EventListener.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#logginglistener">LoggingListener</a><ul>
+<li><a class="reference internal" href="#events.logging_listener.LoggingListener"><code class="docutils literal notranslate"><span class="pre">LoggingListener</span></code></a><ul>
+<li><a class="reference internal" href="#events.logging_listener.LoggingListener.update"><code class="docutils literal notranslate"><span class="pre">LoggingListener.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fee">fee</a><ul>
+<li><a class="reference internal" href="#basepercentagefeestrategy">BasePercentageFeeStrategy</a><ul>
+<li><a class="reference internal" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy"><code class="docutils literal notranslate"><span class="pre">BasePercentageFeeStrategy</span></code></a><ul>
+<li><a class="reference internal" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.__init__"><code class="docutils literal notranslate"><span class="pre">BasePercentageFeeStrategy.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.get_fee"><code class="docutils literal notranslate"><span class="pre">BasePercentageFeeStrategy.get_fee()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#feestrategy">feeStrategy</a><ul>
+<li><a class="reference internal" href="#fee.fee_strategy.feeStrategy"><code class="docutils literal notranslate"><span class="pre">feeStrategy</span></code></a><ul>
+<li><a class="reference internal" href="#fee.fee_strategy.feeStrategy.get_fee"><code class="docutils literal notranslate"><span class="pre">feeStrategy.get_fee()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#percentagefeestrategy">PercentageFeeStrategy</a><ul>
+<li><a class="reference internal" href="#fee.percentage_fee_strategy.PercentageFeeStrategy"><code class="docutils literal notranslate"><span class="pre">PercentageFeeStrategy</span></code></a><ul>
+<li><a class="reference internal" href="#fee.percentage_fee_strategy.PercentageFeeStrategy.__init__"><code class="docutils literal notranslate"><span class="pre">PercentageFeeStrategy.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#fee.percentage_fee_strategy.PercentageFeeStrategy.get_fee"><code class="docutils literal notranslate"><span class="pre">PercentageFeeStrategy.get_fee()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#transaction">transaction</a><ul>
+<li><a class="reference internal" href="#banktransfertransaction">BankTransferTransaction</a><ul>
+<li><a class="reference internal" href="#transaction.bank_transfer_transaction.BankTransferTransaction"><code class="docutils literal notranslate"><span class="pre">BankTransferTransaction</span></code></a><ul>
+<li><a class="reference internal" href="#transaction.bank_transfer_transaction.BankTransferTransaction.__init__"><code class="docutils literal notranslate"><span class="pre">BankTransferTransaction.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.bank_transfer_transaction.BankTransferTransaction.target_account"><code class="docutils literal notranslate"><span class="pre">BankTransferTransaction.target_account</span></code></a></li>
+<li><a class="reference internal" href="#transaction.bank_transfer_transaction.BankTransferTransaction.process"><code class="docutils literal notranslate"><span class="pre">BankTransferTransaction.process()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.bank_transfer_transaction.BankTransferTransaction.__str__"><code class="docutils literal notranslate"><span class="pre">BankTransferTransaction.__str__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#creditcardtransaction">CreditCardTransaction</a><ul>
+<li><a class="reference internal" href="#transaction.credit_card_transaction.CreditCardTransaction"><code class="docutils literal notranslate"><span class="pre">CreditCardTransaction</span></code></a><ul>
+<li><a class="reference internal" href="#transaction.credit_card_transaction.CreditCardTransaction.__init__"><code class="docutils literal notranslate"><span class="pre">CreditCardTransaction.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.credit_card_transaction.CreditCardTransaction.authorization_code"><code class="docutils literal notranslate"><span class="pre">CreditCardTransaction.authorization_code</span></code></a></li>
+<li><a class="reference internal" href="#transaction.credit_card_transaction.CreditCardTransaction.process"><code class="docutils literal notranslate"><span class="pre">CreditCardTransaction.process()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.credit_card_transaction.CreditCardTransaction.__str__"><code class="docutils literal notranslate"><span class="pre">CreditCardTransaction.__str__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id1">Transaction</a><ul>
+<li><a class="reference internal" href="#transaction.transactions.Transaction"><code class="docutils literal notranslate"><span class="pre">Transaction</span></code></a><ul>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.__init__"><code class="docutils literal notranslate"><span class="pre">Transaction.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.transaction_id"><code class="docutils literal notranslate"><span class="pre">Transaction.transaction_id</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.amount"><code class="docutils literal notranslate"><span class="pre">Transaction.amount</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.status"><code class="docutils literal notranslate"><span class="pre">Transaction.status</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.account"><code class="docutils literal notranslate"><span class="pre">Transaction.account</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.on_processed"><code class="docutils literal notranslate"><span class="pre">Transaction.on_processed</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.fees"><code class="docutils literal notranslate"><span class="pre">Transaction.fees</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.set_fee_strategy"><code class="docutils literal notranslate"><span class="pre">Transaction.set_fee_strategy()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.process"><code class="docutils literal notranslate"><span class="pre">Transaction.process()</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transactions.Transaction.__str__"><code class="docutils literal notranslate"><span class="pre">Transaction.__str__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#transactionstatus">TransactionStatus</a><ul>
+<li><a class="reference internal" href="#transaction.transaction_status.TransactionStatus"><code class="docutils literal notranslate"><span class="pre">TransactionStatus</span></code></a><ul>
+<li><a class="reference internal" href="#transaction.transaction_status.TransactionStatus.PENDING"><code class="docutils literal notranslate"><span class="pre">TransactionStatus.PENDING</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transaction_status.TransactionStatus.PROCESSED"><code class="docutils literal notranslate"><span class="pre">TransactionStatus.PROCESSED</span></code></a></li>
+<li><a class="reference internal" href="#transaction.transaction_status.TransactionStatus.FAILED"><code class="docutils literal notranslate"><span class="pre">TransactionStatus.FAILED</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ui">ui</a><ul>
+<li><a class="reference internal" href="#aboutdialog">AboutDialog</a><ul>
+<li><a class="reference internal" href="#ui.about_dialog.AboutDialog"><code class="docutils literal notranslate"><span class="pre">AboutDialog</span></code></a><ul>
+<li><a class="reference internal" href="#ui.about_dialog.AboutDialog.__init__"><code class="docutils literal notranslate"><span class="pre">AboutDialog.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#clientserviceswindow">ClientServicesWindow</a><ul>
+<li><a class="reference internal" href="#ui.client_services_window.ClientServicesWindow"><code class="docutils literal notranslate"><span class="pre">ClientServicesWindow</span></code></a><ul>
+<li><a class="reference internal" href="#ui.client_services_window.ClientServicesWindow.__init__"><code class="docutils literal notranslate"><span class="pre">ClientServicesWindow.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#clienttransactiondialog">ClientTransactionDialog</a><ul>
+<li><a class="reference internal" href="#ui.client_transaction_dialog.ClientTransactionDialog"><code class="docutils literal notranslate"><span class="pre">ClientTransactionDialog</span></code></a><ul>
+<li><a class="reference internal" href="#ui.client_transaction_dialog.ClientTransactionDialog.__init__"><code class="docutils literal notranslate"><span class="pre">ClientTransactionDialog.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ui-base">ui.base</a><ul>
+<li><a class="reference internal" href="#mainwindow">MainWindow</a><ul>
+<li><a class="reference internal" href="#ui.base.main_window.MainWindow"><code class="docutils literal notranslate"><span class="pre">MainWindow</span></code></a><ul>
+<li><a class="reference internal" href="#ui.base.main_window.MainWindow.__init__"><code class="docutils literal notranslate"><span class="pre">MainWindow.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#ui.base.main_window.MainWindow.keyPressEvent"><code class="docutils literal notranslate"><span class="pre">MainWindow.keyPressEvent()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#transactiondialog">TransactionDialog</a><ul>
+<li><a class="reference internal" href="#ui.base.transaction_dialog.TransactionDialog"><code class="docutils literal notranslate"><span class="pre">TransactionDialog</span></code></a><ul>
+<li><a class="reference internal" href="#ui.base.transaction_dialog.TransactionDialog.__init__"><code class="docutils literal notranslate"><span class="pre">TransactionDialog.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">BankAccount Manager</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">BankAccount Manager API Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bankaccount-manager-api-documentation">
+<h1>BankAccount Manager API Documentation<a class="headerlink" href="#bankaccount-manager-api-documentation" title="Link to this heading"></a></h1>
+<p>This page documents the packages and classes that make up the API of the
+BankAccount Manager application: the bank accounts and clients, the
+transactions, the fee strategies, the events and the user interface. The
+packages and the classes are listed in alphabetical order.</p>
+<section id="account">
+<h2>account<a class="headerlink" href="#account" title="Link to this heading"></a></h2>
+<section id="accountstatus">
+<h3>AccountStatus<a class="headerlink" href="#accountstatus" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="account.account_status.AccountStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">account.account_status.</span></span><span class="sig-name descname"><span class="pre">AccountStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#account.account_status.AccountStatus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Represents the status of a bank account.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="account.account_status.AccountStatus.INACTIVE">
+<span class="sig-name descname"><span class="pre">INACTIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#account.account_status.AccountStatus.INACTIVE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="account.account_status.AccountStatus.ACTIVE">
+<span class="sig-name descname"><span class="pre">ACTIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#account.account_status.AccountStatus.ACTIVE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="account.account_status.AccountStatus.SUSPENDED">
+<span class="sig-name descname"><span class="pre">SUSPENDED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#account.account_status.AccountStatus.SUSPENDED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="account.account_status.AccountStatus.CLOSED">
+<span class="sig-name descname"><span class="pre">CLOSED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#account.account_status.AccountStatus.CLOSED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="bankaccount">
+<h3>BankAccount<a class="headerlink" href="#bankaccount" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">account.bank_account.</span></span><span class="sig-name descname"><span class="pre">BankAccount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">account_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.client.Client" title="account.client.Client"><span class="pre">Client</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.account_status.AccountStatus" title="account.account_status.AccountStatus"><span class="pre">AccountStatus</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#account.bank_account.BankAccount" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a bank account owned by a client.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">account_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.client.Client" title="account.client.Client"><span class="pre">Client</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.account_status.AccountStatus" title="account.account_status.AccountStatus"><span class="pre">AccountStatus</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#account.bank_account.BankAccount.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the BankAccount class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>account_id</strong> – The unique identity of the account.</p></li>
+<li><p><strong>balance</strong> – The balance of the account.</p></li>
+<li><p><strong>owner</strong> – The client who owns the account.</p></li>
+<li><p><strong>status</strong> – The status of the account.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the account id is not greater than zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.account_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">account_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#account.bank_account.BankAccount.account_id" title="Link to this definition"></a></dt>
+<dd><p>Returns the unique identity of the account.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.balance">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">balance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></span><a class="headerlink" href="#account.bank_account.BankAccount.balance" title="Link to this definition"></a></dt>
+<dd><p>Returns the balance of the account.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.owner">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">owner</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#account.client.Client" title="account.client.Client"><span class="pre">Client</span></a></span><a class="headerlink" href="#account.bank_account.BankAccount.owner" title="Link to this definition"></a></dt>
+<dd><p>Returns the client who owns the account.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.status">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#account.account_status.AccountStatus" title="account.account_status.AccountStatus"><span class="pre">AccountStatus</span></a></span><a class="headerlink" href="#account.bank_account.BankAccount.status" title="Link to this definition"></a></dt>
+<dd><p>Returns the status of the account.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.deposit">
+<span class="sig-name descname"><span class="pre">deposit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#account.bank_account.BankAccount.deposit" title="Link to this definition"></a></dt>
+<dd><p>Deposits money into the account.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>amount</strong> – The amount to deposit.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the amount is less than zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.withdraw">
+<span class="sig-name descname"><span class="pre">withdraw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#account.bank_account.BankAccount.withdraw" title="Link to this definition"></a></dt>
+<dd><p>Withdraws money from the account.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>amount</strong> – The amount to withdraw.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the amount is less than zero or greater than the
+    balance of the account.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="account.bank_account.BankAccount.__str__">
+<span class="sig-name descname"><span class="pre">__str__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#account.bank_account.BankAccount.__str__" title="Link to this definition"></a></dt>
+<dd><p>Returns a string representation of the bank account.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="client">
+<h3>Client<a class="headerlink" href="#client" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="account.client.Client">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">account.client.</span></span><span class="sig-name descname"><span class="pre">Client</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#account.client.Client" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a client of the bank.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="account.client.Client.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#account.client.Client.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the Client class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client_id</strong> – The unique identity of the client.</p></li>
+<li><p><strong>name</strong> – The name of the client.</p></li>
+<li><p><strong>email</strong> – The email address of the client.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the client id is not greater than zero, the name is
+    blank or the email address is not valid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.client.Client.client_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">client_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#account.client.Client.client_id" title="Link to this definition"></a></dt>
+<dd><p>Returns the unique identity of the client.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.client.Client.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#account.client.Client.name" title="Link to this definition"></a></dt>
+<dd><p>Returns the name of the client.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="account.client.Client.email">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">email</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#account.client.Client.email" title="Link to this definition"></a></dt>
+<dd><p>Returns the email address of the client.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="account.client.Client.email_validation">
+<span class="sig-name descname"><span class="pre">email_validation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#account.client.Client.email_validation" title="Link to this definition"></a></dt>
+<dd><p>Validates an email address.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>email</strong> – The email address to validate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The email address in its normalized form.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the email address is not valid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="account.client.Client.__str__">
+<span class="sig-name descname"><span class="pre">__str__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#account.client.Client.__str__" title="Link to this definition"></a></dt>
+<dd><p>Returns a string representation of the client.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="events">
+<h2>events<a class="headerlink" href="#events" title="Link to this heading"></a></h2>
+<section id="event">
+<h3>Event<a class="headerlink" href="#event" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="events.event.Event">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">events.event.</span></span><span class="sig-name descname"><span class="pre">Event</span></span><a class="headerlink" href="#events.event.Event" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents an event that can be observed by event listeners.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="events.event.Event.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#events.event.Event.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the Event class without listeners.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="events.event.Event.add_listener">
+<span class="sig-name descname"><span class="pre">add_listener</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#events.event_listener.EventListener" title="events.event_listener.EventListener"><span class="pre">EventListener</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#events.event.Event.add_listener" title="Link to this definition"></a></dt>
+<dd><p>Adds a listener to the event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> – The listener to add.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="events.event.Event.remove_listener">
+<span class="sig-name descname"><span class="pre">remove_listener</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#events.event_listener.EventListener" title="events.event_listener.EventListener"><span class="pre">EventListener</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#events.event.Event.remove_listener" title="Link to this definition"></a></dt>
+<dd><p>Removes a listener from the event. Nothing happens if the listener is not registered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> – The listener to remove.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="events.event.Event.notify">
+<span class="sig-name descname"><span class="pre">notify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#events.event.Event.notify" title="Link to this definition"></a></dt>
+<dd><p>Notifies all the listeners that the event was raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sender</strong> – The object that raised the event.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="eventlistener">
+<h3>EventListener<a class="headerlink" href="#eventlistener" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="events.event_listener.EventListener">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">events.event_listener.</span></span><span class="sig-name descname"><span class="pre">EventListener</span></span><a class="headerlink" href="#events.event_listener.EventListener" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Represents the common interface of all event listeners.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="events.event_listener.EventListener.update">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#events.event_listener.EventListener.update" title="Link to this definition"></a></dt>
+<dd><p>Handles the event. Called when the event is raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sender</strong> – The object that raised the event.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="logginglistener">
+<h3>LoggingListener<a class="headerlink" href="#logginglistener" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="events.logging_listener.LoggingListener">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">events.logging_listener.</span></span><span class="sig-name descname"><span class="pre">LoggingListener</span></span><a class="headerlink" href="#events.logging_listener.LoggingListener" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#events.event_listener.EventListener" title="events.event_listener.EventListener"><code class="xref py py-class docutils literal notranslate"><span class="pre">EventListener</span></code></a></p>
+<p>Represents an event listener that logs processed transactions.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="events.logging_listener.LoggingListener.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#events.logging_listener.LoggingListener.update" title="Link to this definition"></a></dt>
+<dd><p>Prints the details of the transaction that was processed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sender</strong> – The transaction that raised the event.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If the sender is not a Transaction.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="fee">
+<h2>fee<a class="headerlink" href="#fee" title="Link to this heading"></a></h2>
+<section id="basepercentagefeestrategy">
+<h3>BasePercentageFeeStrategy<a class="headerlink" href="#basepercentagefeestrategy" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="fee.base_percentage_fee_strategy.BasePercentageFeeStrategy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fee.base_percentage_fee_strategy.</span></span><span class="sig-name descname"><span class="pre">BasePercentageFeeStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percentage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fee.fee_strategy.feeStrategy" title="fee.fee_strategy.feeStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">feeStrategy</span></code></a></p>
+<p>Represents a fee that is never lower than a base fee.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percentage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the BasePercentageFeeStrategy class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_fee</strong> – The minimum fee charged for a transaction.</p></li>
+<li><p><strong>percentage</strong> – The percentage of the transaction amount charged as the
+fee, for example Decimal(“0.07”) for 7%.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.get_fee">
+<span class="sig-name descname"><span class="pre">get_fee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Decimal</span></span></span><a class="headerlink" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.get_fee" title="Link to this definition"></a></dt>
+<dd><p>Calculates the fee of a transaction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transaction_amount</strong> – The amount of the transaction.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The base fee if the percentage of the transaction amount is less
+than or equal to the base fee, otherwise the percentage of the
+transaction amount.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="feestrategy">
+<h3>feeStrategy<a class="headerlink" href="#feestrategy" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="fee.fee_strategy.feeStrategy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fee.fee_strategy.</span></span><span class="sig-name descname"><span class="pre">feeStrategy</span></span><a class="headerlink" href="#fee.fee_strategy.feeStrategy" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Represents the common interface of all fee strategies.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fee.fee_strategy.feeStrategy.get_fee">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_fee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Decimal</span></span></span><a class="headerlink" href="#fee.fee_strategy.feeStrategy.get_fee" title="Link to this definition"></a></dt>
+<dd><p>Calculates the fee of a transaction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transaction_amount</strong> – The amount of the transaction.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The fee charged for the transaction.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="percentagefeestrategy">
+<h3>PercentageFeeStrategy<a class="headerlink" href="#percentagefeestrategy" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="fee.percentage_fee_strategy.PercentageFeeStrategy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fee.percentage_fee_strategy.</span></span><span class="sig-name descname"><span class="pre">PercentageFeeStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">percentage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fee.percentage_fee_strategy.PercentageFeeStrategy" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fee.fee_strategy.feeStrategy" title="fee.fee_strategy.feeStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">feeStrategy</span></code></a></p>
+<p>Represents a fee calculated as a percentage of the transaction amount.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fee.percentage_fee_strategy.PercentageFeeStrategy.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">percentage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#fee.percentage_fee_strategy.PercentageFeeStrategy.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the PercentageFeeStrategy class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>percentage</strong> – The percentage of the transaction amount charged as the
+fee, for example Decimal(“0.02”) for 2%.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fee.percentage_fee_strategy.PercentageFeeStrategy.get_fee">
+<span class="sig-name descname"><span class="pre">get_fee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Decimal</span></span></span><a class="headerlink" href="#fee.percentage_fee_strategy.PercentageFeeStrategy.get_fee" title="Link to this definition"></a></dt>
+<dd><p>Calculates the fee of a transaction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transaction_amount</strong> – The amount of the transaction.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The percentage of the transaction amount.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="transaction">
+<h2>transaction<a class="headerlink" href="#transaction" title="Link to this heading"></a></h2>
+<section id="banktransfertransaction">
+<h3>BankTransferTransaction<a class="headerlink" href="#banktransfertransaction" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="transaction.bank_transfer_transaction.BankTransferTransaction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">transaction.bank_transfer_transaction.</span></span><span class="sig-name descname"><span class="pre">BankTransferTransaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#transaction.bank_transfer_transaction.BankTransferTransaction" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#transaction.transactions.Transaction" title="transaction.transactions.Transaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transaction</span></code></a></p>
+<p>Represents a transfer of money between two bank accounts.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.bank_transfer_transaction.BankTransferTransaction.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.bank_transfer_transaction.BankTransferTransaction.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the BankTransferTransaction class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transaction_id</strong> – The unique identity of the transaction.</p></li>
+<li><p><strong>amount</strong> – The amount of the transaction.</p></li>
+<li><p><strong>source_account</strong> – The account the money is withdrawn from.</p></li>
+<li><p><strong>target_account</strong> – The account the money is deposited into.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the transaction id is blank or the amount is less
+    than or equal to zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.bank_transfer_transaction.BankTransferTransaction.target_account">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">target_account</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span><a class="headerlink" href="#transaction.bank_transfer_transaction.BankTransferTransaction.target_account" title="Link to this definition"></a></dt>
+<dd><p>Returns the account the money is deposited into.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.bank_transfer_transaction.BankTransferTransaction.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.bank_transfer_transaction.BankTransferTransaction.process" title="Link to this definition"></a></dt>
+<dd><p>Processes the transaction.</p>
+<p>The amount and the fees are withdrawn from the source account, the
+amount is deposited into the target account and the on_processed event
+is raised. Nothing is done if the transaction is not pending.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the source or the target account is not active, or
+    the balance of the source account is less than the amount plus
+    the fees.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.bank_transfer_transaction.BankTransferTransaction.__str__">
+<span class="sig-name descname"><span class="pre">__str__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#transaction.bank_transfer_transaction.BankTransferTransaction.__str__" title="Link to this definition"></a></dt>
+<dd><p>Returns a string representation of the transaction, including the target account.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="creditcardtransaction">
+<h3>CreditCardTransaction<a class="headerlink" href="#creditcardtransaction" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="transaction.credit_card_transaction.CreditCardTransaction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">transaction.credit_card_transaction.</span></span><span class="sig-name descname"><span class="pre">CreditCardTransaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">authorization_code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#transaction.credit_card_transaction.CreditCardTransaction" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#transaction.transactions.Transaction" title="transaction.transactions.Transaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transaction</span></code></a></p>
+<p>Represents a credit card transaction charged to a bank account.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.credit_card_transaction.CreditCardTransaction.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">authorization_code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.credit_card_transaction.CreditCardTransaction.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the CreditCardTransaction class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transaction_id</strong> – The unique identity of the transaction.</p></li>
+<li><p><strong>amount</strong> – The amount of the transaction.</p></li>
+<li><p><strong>account</strong> – The account the transaction is charged to.</p></li>
+<li><p><strong>authorization_code</strong> – The authorization code of the transaction.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the transaction id is blank or the amount is less
+    than or equal to zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.credit_card_transaction.CreditCardTransaction.authorization_code">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authorization_code</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#transaction.credit_card_transaction.CreditCardTransaction.authorization_code" title="Link to this definition"></a></dt>
+<dd><p>Returns the authorization code of the transaction.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.credit_card_transaction.CreditCardTransaction.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.credit_card_transaction.CreditCardTransaction.process" title="Link to this definition"></a></dt>
+<dd><p>Processes the transaction.</p>
+<p>The amount and the fees are withdrawn from the account and the
+on_processed event is raised. Nothing is done if the transaction is
+not pending.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the account is not active, the balance is less than
+    the amount plus the fees, or the authorization code is blank.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.credit_card_transaction.CreditCardTransaction.__str__">
+<span class="sig-name descname"><span class="pre">__str__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#transaction.credit_card_transaction.CreditCardTransaction.__str__" title="Link to this definition"></a></dt>
+<dd><p>Returns a string representation of the transaction, including the authorization code.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="id1">
+<h3>Transaction<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">transaction.transactions.</span></span><span class="sig-name descname"><span class="pre">Transaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#transaction.transaction_status.TransactionStatus" title="transaction.transaction_status.TransactionStatus"><span class="pre">TransactionStatus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#transaction.transactions.Transaction" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Represents a transaction. The parent class of all transaction types.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#transaction.transaction_status.TransactionStatus" title="transaction.transaction_status.TransactionStatus"><span class="pre">TransactionStatus</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.transactions.Transaction.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the Transaction class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transaction_id</strong> – The unique identity of the transaction.</p></li>
+<li><p><strong>amount</strong> – The amount of the transaction.</p></li>
+<li><p><strong>status</strong> – The status of the transaction.</p></li>
+<li><p><strong>account</strong> – The account the transaction is processed on.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the transaction id is blank or the amount is less
+    than or equal to zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.transaction_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transaction_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#transaction.transactions.Transaction.transaction_id" title="Link to this definition"></a></dt>
+<dd><p>Returns the unique identity of the transaction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.amount">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amount</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></span><a class="headerlink" href="#transaction.transactions.Transaction.amount" title="Link to this definition"></a></dt>
+<dd><p>Returns the amount of the transaction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.status">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#transaction.transaction_status.TransactionStatus" title="transaction.transaction_status.TransactionStatus"><span class="pre">TransactionStatus</span></a></span><a class="headerlink" href="#transaction.transactions.Transaction.status" title="Link to this definition"></a></dt>
+<dd><p>Returns the status of the transaction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.account">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">account</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span><a class="headerlink" href="#transaction.transactions.Transaction.account" title="Link to this definition"></a></dt>
+<dd><p>Returns the account the transaction is processed on.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.on_processed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">on_processed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#events.event.Event" title="events.event.Event"><span class="pre">Event</span></a></span><a class="headerlink" href="#transaction.transactions.Transaction.on_processed" title="Link to this definition"></a></dt>
+<dd><p>Returns the event raised when the transaction is processed.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.fees">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fees</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Decimal</span></span><a class="headerlink" href="#transaction.transactions.Transaction.fees" title="Link to this definition"></a></dt>
+<dd><p>Returns the fees charged for the transaction.</p>
+<p>The fees are calculated by the fee strategy. They are zero if no fee
+strategy was set.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.set_fee_strategy">
+<span class="sig-name descname"><span class="pre">set_fee_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fee_strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#fee.fee_strategy.feeStrategy" title="fee.fee_strategy.feeStrategy"><span class="pre">feeStrategy</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.transactions.Transaction.set_fee_strategy" title="Link to this definition"></a></dt>
+<dd><p>Sets the strategy used to calculate the fees of the transaction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fee_strategy</strong> – The fee strategy to use. If it is None, no fees are charged.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.process">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.transactions.Transaction.process" title="Link to this definition"></a></dt>
+<dd><p>Processes the transaction. Must be implemented by subclasses.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="transaction.transactions.Transaction.__str__">
+<span class="sig-name descname"><span class="pre">__str__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#transaction.transactions.Transaction.__str__" title="Link to this definition"></a></dt>
+<dd><p>Returns a string representation of the transaction.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="transactionstatus">
+<h3>TransactionStatus<a class="headerlink" href="#transactionstatus" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">transaction.transaction_status.</span></span><span class="sig-name descname"><span class="pre">TransactionStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Represents the status of a transaction.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus.PENDING">
+<span class="sig-name descname"><span class="pre">PENDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus.PENDING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus.PROCESSED">
+<span class="sig-name descname"><span class="pre">PROCESSED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus.PROCESSED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus.FAILED">
+<span class="sig-name descname"><span class="pre">FAILED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus.FAILED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="ui">
+<h2>ui<a class="headerlink" href="#ui" title="Link to this heading"></a></h2>
+<section id="aboutdialog">
+<h3>AboutDialog<a class="headerlink" href="#aboutdialog" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.about_dialog.AboutDialog">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.about_dialog.</span></span><span class="sig-name descname"><span class="pre">AboutDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.about_dialog.AboutDialog" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QDialog</span></code></p>
+<p>Represents a dialog that displays information about the application.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.about_dialog.AboutDialog.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.about_dialog.AboutDialog.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the AboutDialog class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> – The window that owns the dialog.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="clientserviceswindow">
+<h3>ClientServicesWindow<a class="headerlink" href="#clientserviceswindow" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.client_services_window.ClientServicesWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.client_services_window.</span></span><span class="sig-name descname"><span class="pre">ClientServicesWindow</span></span><a class="headerlink" href="#ui.client_services_window.ClientServicesWindow" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ui.base.main_window.MainWindow" title="ui.base.main_window.MainWindow"><code class="xref py py-class docutils literal notranslate"><span class="pre">MainWindow</span></code></a></p>
+<p>Represents the main window used by tellers to look up clients.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.client_services_window.ClientServicesWindow.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.client_services_window.ClientServicesWindow.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the ClientServicesWindow class.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="clienttransactiondialog">
+<h3>ClientTransactionDialog<a class="headerlink" href="#clienttransactiondialog" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.client_transaction_dialog.ClientTransactionDialog">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.client_transaction_dialog.</span></span><span class="sig-name descname"><span class="pre">ClientTransactionDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.client_transaction_dialog.ClientTransactionDialog" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ui.base.transaction_dialog.TransactionDialog" title="ui.base.transaction_dialog.TransactionDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransactionDialog</span></code></a></p>
+<p>Represents a dialog used to process a transaction on a bank account.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.client_transaction_dialog.ClientTransactionDialog.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">account</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#account.bank_account.BankAccount" title="account.bank_account.BankAccount"><span class="pre">BankAccount</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.client_transaction_dialog.ClientTransactionDialog.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the ClientTransactionDialog class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>account</strong> – The BankAccount to process the transaction on.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="ui-base">
+<h2>ui.base<a class="headerlink" href="#ui-base" title="Link to this heading"></a></h2>
+<section id="mainwindow">
+<h3>MainWindow<a class="headerlink" href="#mainwindow" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.base.main_window.MainWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.base.main_window.</span></span><span class="sig-name descname"><span class="pre">MainWindow</span></span><a class="headerlink" href="#ui.base.main_window.MainWindow" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QMainWindow</span></code></p>
+<p>Represents a main window for looking up BankAccounts.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.base.main_window.MainWindow.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.base.main_window.MainWindow.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the LookupWindow class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.base.main_window.MainWindow.keyPressEvent">
+<span class="sig-name descname"><span class="pre">keyPressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ui.base.main_window.MainWindow.keyPressEvent" title="Link to this definition"></a></dt>
+<dd><p>Handles the key press event of the window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<em>QKeyEvent</em>) – Contains data about the event.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="transactiondialog">
+<h3>TransactionDialog<a class="headerlink" href="#transactiondialog" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.base.transaction_dialog.TransactionDialog">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.base.transaction_dialog.</span></span><span class="sig-name descname"><span class="pre">TransactionDialog</span></span><a class="headerlink" href="#ui.base.transaction_dialog.TransactionDialog" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QDialog</span></code></p>
+<p>Represents a dialog window contain details about a BankAccount.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.base.transaction_dialog.TransactionDialog.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.base.transaction_dialog.TransactionDialog.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initializes a new instance of the LookupWindow class.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Saad Nidae.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
