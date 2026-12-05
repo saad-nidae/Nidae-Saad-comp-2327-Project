@@ -1,17 +1,22 @@
 """
-This module defines the AccountStatus enumeration. 
+This module defines the AccountStatus enumeration.
 The AccountStatus enumeration has four possible values:
     INACTIVE
     ACTIVE
     SUSPENDED
-    CLOSED 
+    CLOSED
 """
+
+__author__ = "Saad Nidae"
+__version__ = "1.0.0"
+
 from enum import Enum
-# Define the AccountStatus enumeration
+
+
 class AccountStatus(Enum):
-    """Enumeration representing the status of a bank account."""
+    """Represents the status of a bank account."""
+
     INACTIVE = 0
     ACTIVE = 1
     SUSPENDED = 2
     CLOSED = 3
-    

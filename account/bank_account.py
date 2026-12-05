@@ -1,86 +1,120 @@
 """
-This module defines the BankAccount class
-The BankAccount class has the following attributes:
+This module defines the BankAccount class.
+The class represents a bank account that holds a balance for a client.
+BankAccount class attributes:
     account_id: The unique identity of the account.
     balance: The balance of the account.
-    owner: The owner of the account.
+    owner: The client who owns the account.
     status: The status of the account.
 The BankAccount class has the following methods:
+    __init__: Initializes a new bank account.
     deposit: Deposits money into the account.
     withdraw: Withdraws money from the account.
+    __str__: Returns a string representation of the bank account.
 """
-# import the Decimal class from the decimal module, AccountStatus class from the account_status module, and Client class from the client module
+
+__author__ = "Saad Nidae"
+__version__ = "1.0.0"
+
 from decimal import Decimal
 from account.account_status import AccountStatus
-from account.client import Client 
+from account.client import Client
 
-# Define the BankAccount class
-class BankAccount :
+
+class BankAccount:
+    """Represents a bank account owned by a client."""
 
     def __init__(self, account_id: int, balance: Decimal, owner: Client,
-                 status: AccountStatus)-> None:
-        """ Initialaize a new BankAccount
-        Args:
-            account-id: The unique identity of the account.
-            balance: the balance of the account.
-            owner: the owner of the account.
-            status: the stats of the account.
+                 status: AccountStatus) -> None:
+        """Initializes a new instance of the BankAccount class.
 
-            Raises:
-            ValueError: if account id is less than or equal to zero.
+        Args:
+            account_id: The unique identity of the account.
+            balance: The balance of the account.
+            owner: The client who owns the account.
+            status: The status of the account.
+
+        Raises:
+            ValueError: If the account id is not greater than zero.
         """
-        if account_id <= 0: # Check if the account id is valid
+
+        if account_id <= 0:
             raise ValueError("account id must be a Value greater than zero")
-        
-        # define the private attributes for account_id, balance, owner, and status
+
         self.__account_id = account_id
         self.__balance = balance
         self.__owner = owner
         self.__status = status
 
-    # Define properties for account_id, balance, owner, and status
     @property
-    def account_id(self)-> int:
-        """Get the account ID."""
+    def account_id(self) -> int:
+        """Returns the unique identity of the account."""
+
         return self.__account_id
 
-    @ property
-    def balance(self)-> Decimal:
-        """Get the account balance."""
-        return self.__balance
-    
     @property
-    def owner(self)-> Client:
-        """Get the account owner."""
+    def balance(self) -> Decimal:
+        """Returns the balance of the account."""
+
+        return self.__balance
+
+    @property
+    def owner(self) -> Client:
+        """Returns the client who owns the account."""
+
         return self.__owner
 
     @property
-    def status(self)-> AccountStatus:
-        """Get the account status."""
+    def status(self) -> AccountStatus:
+        """Returns the status of the account."""
+
         return self.__status
-    
-    # define a nethod to update the balance of an account
-    def __update_balance(self, amount:Decimal)-> None:
-        """Update the account balance by the specified amount."""
+
+    def __update_balance(self, amount: Decimal) -> None:
+        """Updates the balance of the account.
+
+        Args:
+            amount: The amount to add to the balance. A negative amount
+                reduces the balance.
+        """
+
         self.__balance += amount
 
-    # define methods to deposit and withdraw money from the account
-    def deposit(self, amount:Decimal)-> None:
-        """Deposit the specified amount into the account."""
+    def deposit(self, amount: Decimal) -> None:
+        """Deposits money into the account.
+
+        Args:
+            amount: The amount to deposit.
+
+        Raises:
+            ValueError: If the amount is less than zero.
+        """
+
         if amount < 0:
-            raise ValueError ("amount must be a value equal or greater than zero")
+            raise ValueError("amount must be a value equal or greater than zero")
+
         self.__update_balance(amount)
 
-    def withdraw(self,amount:Decimal)->None:
-        """Withdraw the specified amount from the account."""
+    def withdraw(self, amount: Decimal) -> None:
+        """Withdraws money from the account.
+
+        Args:
+            amount: The amount to withdraw.
+
+        Raises:
+            ValueError: If the amount is less than zero or greater than the
+                balance of the account.
+        """
+
         if amount < 0:
-            raise ValueError ("amount must be a value equal or greater than zero")
+            raise ValueError("amount must be a value equal or greater than zero")
+
         if amount > self.__balance:
             raise ValueError("Amount cannot exceed the account balance")
+
         self.__update_balance(-amount)
 
-    # Override the __str__ method to provide a string representation of the BankAccount object
-    def __str__(self):
-        """Return a string representation of the BankAccount object."""
-        return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f},"
+    def __str__(self) -> str:
+        """Returns a string representation of the bank account."""
 
+        return f"Account number : {self.__account_id}, Balance : {self.__balance:,.2f},"

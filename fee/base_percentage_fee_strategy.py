@@ -1,25 +1,52 @@
 """
-Implements a fee strategy that calculates the fee
-based on a base fee and a percentage of the transaction amount.
+This module defines the BasePercentageFeeStrategy class.
+The fee is the base fee or a percentage of the transaction amount, whichever is higher.
+BasePercentageFeeStrategy class attributes:
+    base_fee: The minimum fee charged for a transaction.
+    percentage: The percentage of the transaction amount charged as the fee.
+The BasePercentageFeeStrategy class has the following methods:
+    __init__: Initializes the base fee and the percentage of the fee.
+    get_fee: Calculates the fee of a transaction.
 """
-from fee.fee_strategy import feeStrategy
+
+__author__ = "Saad Nidae"
+__version__ = "1.0.0"
+
 from decimal import Decimal
+
+from fee.fee_strategy import feeStrategy
 
 
 class BasePercentageFeeStrategy(feeStrategy):
-    """Calculates the fee based on a base fee and a percentage of the transaction amount.
-    Attributes:
-        base_fee (Decimal): The fixed base fee.
-        percentage (Decimal): The percentage fee applied to the transaction amount.
-    """
-    def __init__(self, base_fee: Decimal, percentage: Decimal):
-        """Initializes the base fee and percentage for the fee calculation."""
+    """Represents a fee that is never lower than a base fee."""
+
+    def __init__(self, base_fee: Decimal, percentage: Decimal) -> None:
+        """Initializes a new instance of the BasePercentageFeeStrategy class.
+
+        Args:
+            base_fee: The minimum fee charged for a transaction.
+            percentage: The percentage of the transaction amount charged as the
+                fee, for example Decimal("0.07") for 7%.
+        """
+
         self.base_fee = base_fee
         self.percentage = percentage
 
     def get_fee(self, transaction_amount: Decimal) -> Decimal:
-        """Calculates and returns the fee based on the transaction amount."""
-        if (transaction_amount * self.percentage <= self.base_fee): # If the calculated percentage fee is less than or equal to the base fee, use the base fee.
+        """Calculates the fee of a transaction.
+
+        Args:
+            transaction_amount: The amount of the transaction.
+
+        Returns:
+            The base fee if the percentage of the transaction amount is less
+            than or equal to the base fee, otherwise the percentage of the
+            transaction amount.
+        """
+
+        percentage_fee = transaction_amount * self.percentage
+
+        if percentage_fee <= self.base_fee:
             return self.base_fee
-        else:
-            return transaction_amount * self.percentage
+
+        return percentage_fee

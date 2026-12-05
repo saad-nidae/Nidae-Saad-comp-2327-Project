@@ -1,18 +1,42 @@
 """
-Implements a fee strategy that calculates the fee
-based on a percentage of the transaction amount.
+This module defines the PercentageFeeStrategy class.
+The fee is a percentage of the transaction amount.
+PercentageFeeStrategy class attributes:
+    percentage: The percentage of the transaction amount charged as the fee.
+The PercentageFeeStrategy class has the following methods:
+    __init__: Initializes the percentage of the fee.
+    get_fee: Calculates the fee of a transaction.
 """
-from fee.fee_strategy import feeStrategy
+
+__author__ = "Saad Nidae"
+__version__ = "1.0.0"
+
 from decimal import Decimal
 
-class PercentageFeeStrategy(feeStrategy):
-    """Calculates the fee based on a percentage of the transaction amount."""
+from fee.fee_strategy import feeStrategy
 
-    def __init__(self, percentage: Decimal):
-        """Initializes the percentage for the fee calculation."""
+
+class PercentageFeeStrategy(feeStrategy):
+    """Represents a fee calculated as a percentage of the transaction amount."""
+
+    def __init__(self, percentage: Decimal) -> None:
+        """Initializes a new instance of the PercentageFeeStrategy class.
+
+        Args:
+            percentage: The percentage of the transaction amount charged as the
+                fee, for example Decimal("0.02") for 2%.
+        """
+
         self.percentage = percentage
-    
+
     def get_fee(self, transaction_amount: Decimal) -> Decimal:
-        """Calculates and returns the fee based on the transaction amount."""
-        # Logic to calculate credit card transaction fees
-        return transaction_amount * self.percentage # Example fee calculation (2% of the amount)
+        """Calculates the fee of a transaction.
+
+        Args:
+            transaction_amount: The amount of the transaction.
+
+        Returns:
+            The percentage of the transaction amount.
+        """
+
+        return transaction_amount * self.percentage

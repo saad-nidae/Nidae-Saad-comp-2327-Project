@@ -28,6 +28,12 @@ python3 main.py
 
 Sample client numbers to try: `1001`, `1002`, `1003`, `1004`.
 
+## Run the Tests
+
+```
+python3 -m unittest discover -s tests -t .
+```
+
 ## Project Structure
 
 | Folder | Purpose |
@@ -39,4 +45,4 @@ Sample client numbers to try: `1001`, `1002`, `1003`, `1004`.
 | `ui/` | Windows and dialogs for the GUI |
 | `tests/` | Unit tests |
 
-`main.py` starts the application.
+`main.py` starts the application and `design_patterns.py` demonstrates the Strategy and Observer patterns.
