@@ -118,13 +118,7 @@
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#feestrategy">feeStrategy</a><ul>
-<li><a class="reference internal" href="#fee.fee_strategy.feeStrategy"><code class="docutils literal notranslate"><span class="pre">feeStrategy</span></code></a><ul>
-<li><a class="reference internal" href="#fee.fee_strategy.feeStrategy.get_fee"><code class="docutils literal notranslate"><span class="pre">feeStrategy.get_fee()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a class="reference internal" href="#feestrategy">feeStrategy</a></li>
 <li><a class="reference internal" href="#percentagefeestrategy">PercentageFeeStrategy</a><ul>
 <li><a class="reference internal" href="#fee.percentage_fee_strategy.PercentageFeeStrategy"><code class="docutils literal notranslate"><span class="pre">PercentageFeeStrategy</span></code></a><ul>
 <li><a class="reference internal" href="#fee.percentage_fee_strategy.PercentageFeeStrategy.__init__"><code class="docutils literal notranslate"><span class="pre">PercentageFeeStrategy.__init__()</span></code></a></li>
@@ -271,22 +265,26 @@ packages and the classes are listed in alphabetical order.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="account.account_status.AccountStatus.INACTIVE">
 <span class="sig-name descname"><span class="pre">INACTIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#account.account_status.AccountStatus.INACTIVE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The account is open but is not in use.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="account.account_status.AccountStatus.ACTIVE">
 <span class="sig-name descname"><span class="pre">ACTIVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#account.account_status.AccountStatus.ACTIVE" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The account is currently active and in use.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="account.account_status.AccountStatus.SUSPENDED">
 <span class="sig-name descname"><span class="pre">SUSPENDED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#account.account_status.AccountStatus.SUSPENDED" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The account has been temporarily suspended.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="account.account_status.AccountStatus.CLOSED">
 <span class="sig-name descname"><span class="pre">CLOSED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#account.account_status.AccountStatus.CLOSED" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The account has been permanently closed.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -554,7 +552,7 @@ packages and the classes are listed in alphabetical order.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fee.base_percentage_fee_strategy.BasePercentageFeeStrategy">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fee.base_percentage_fee_strategy.</span></span><span class="sig-name descname"><span class="pre">BasePercentageFeeStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_fee</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">percentage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fee.base_percentage_fee_strategy.BasePercentageFeeStrategy" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fee.fee_strategy.feeStrategy" title="fee.fee_strategy.feeStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">feeStrategy</span></code></a></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">FeeStrategy</span></code></p>
 <p>Represents a fee that is never lower than a base fee.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fee.base_percentage_fee_strategy.BasePercentageFeeStrategy.__init__">
@@ -592,34 +590,13 @@ transaction amount.</p>
 </section>
 <section id="feestrategy">
 <h3>feeStrategy<a class="headerlink" href="#feestrategy" title="Link to this heading"></a></h3>
-<dl class="py class">
-<dt class="sig sig-object py" id="fee.fee_strategy.feeStrategy">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fee.fee_strategy.</span></span><span class="sig-name descname"><span class="pre">feeStrategy</span></span><a class="headerlink" href="#fee.fee_strategy.feeStrategy" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
-<p>Represents the common interface of all fee strategies.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="fee.fee_strategy.feeStrategy.get_fee">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_fee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transaction_amount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Decimal</span></span></span><a class="headerlink" href="#fee.fee_strategy.feeStrategy.get_fee" title="Link to this definition"></a></dt>
-<dd><p>Calculates the fee of a transaction.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>transaction_amount</strong> – The amount of the transaction.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The fee charged for the transaction.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
 </section>
 <section id="percentagefeestrategy">
 <h3>PercentageFeeStrategy<a class="headerlink" href="#percentagefeestrategy" title="Link to this heading"></a></h3>
 <dl class="py class">
 <dt class="sig sig-object py" id="fee.percentage_fee_strategy.PercentageFeeStrategy">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fee.percentage_fee_strategy.</span></span><span class="sig-name descname"><span class="pre">PercentageFeeStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">percentage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Decimal</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fee.percentage_fee_strategy.PercentageFeeStrategy" title="Link to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#fee.fee_strategy.feeStrategy" title="fee.fee_strategy.feeStrategy"><code class="xref py py-class docutils literal notranslate"><span class="pre">feeStrategy</span></code></a></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">FeeStrategy</span></code></p>
 <p>Represents a fee calculated as a percentage of the transaction amount.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="fee.percentage_fee_strategy.PercentageFeeStrategy.__init__">
@@ -835,7 +812,7 @@ strategy was set.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="transaction.transactions.Transaction.set_fee_strategy">
-<span class="sig-name descname"><span class="pre">set_fee_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fee_strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#fee.fee_strategy.feeStrategy" title="fee.fee_strategy.feeStrategy"><span class="pre">feeStrategy</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.transactions.Transaction.set_fee_strategy" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_fee_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fee_strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">FeeStrategy</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#transaction.transactions.Transaction.set_fee_strategy" title="Link to this definition"></a></dt>
 <dd><p>Sets the strategy used to calculate the fees of the transaction.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -869,17 +846,20 @@ strategy was set.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus.PENDING">
 <span class="sig-name descname"><span class="pre">PENDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus.PENDING" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The transaction is pending and has not been processed yet.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus.PROCESSED">
 <span class="sig-name descname"><span class="pre">PROCESSED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus.PROCESSED" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The transaction has been successfully processed.</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="transaction.transaction_status.TransactionStatus.FAILED">
 <span class="sig-name descname"><span class="pre">FAILED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#transaction.transaction_status.TransactionStatus.FAILED" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>The transaction has failed.</p>
+</dd></dl>
 
 </dd></dl>
 
