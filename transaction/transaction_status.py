@@ -14,7 +14,9 @@ from enum import Enum
 
 class TransactionStatus(Enum):
     """Represents the status of a transaction."""
-
+    #: The transaction is pending and has not been processed yet.
     PENDING = 1
+    #: The transaction has been successfully processed.
     PROCESSED = 2
+    #: The transaction has failed.
     FAILED = 3
