@@ -2,6 +2,8 @@
 
 A bank client services app built with Python and PySide6 for COMP-2327. A teller can look up a client, view their accounts, and process deposits and withdrawals.
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/saad-nidae/Nidae-Saad-comp-2327-Project)
+
 **Author:** Saad Nidae / 0420161
 
 ## Features
